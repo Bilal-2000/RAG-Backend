@@ -36,6 +36,7 @@ class UserRead(UserBase):
     last_name:  Optional[str]
     company: Optional[str]
     created_at: datetime
+    pdfs_available: bool
 
     class Config:
         from_attributes = True

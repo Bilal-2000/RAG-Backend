@@ -21,6 +21,12 @@ class User(Base):
     last_name=Column(String, nullable=True)
     pdfs = relationship("PDFDocument", back_populates="owner")
 
+    @property
+    def pdfs_available(self) -> bool:
+        """Return True if the user has at least one PDF attached."""
+        # Accessing self.pdfs will trigger a lazy load if not already loaded.
+        return bool(self.pdfs)
+
 
 
 class PDFDocument(Base):
