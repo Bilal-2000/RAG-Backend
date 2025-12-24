@@ -1,37 +1,12 @@
-import os
-
 from dotenv import load_dotenv
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
 
 from utils.wraper import CustomAPIModel
 
 load_dotenv()
 
-
-
-def create_role_based_retriever(vector_store, user_role):
-    filter = {}
-    if user_role == "employee":
-        filter = {"employee": True}
-    elif user_role == "manager":
-        filter = {"manager": True}
-    return vector_store.as_retriever(
-        search_type="similarity",
-        search_kwargs={
-            "k": 10,
-            "filter": filter
-        }
-    )
-
-
-from langchain.vectorstores import Pinecone
-
 import os
 
 from dotenv import load_dotenv
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain.embeddings.openai import OpenAIEmbeddings
 from langchain_pinecone import PineconeVectorStore
 from pinecone import Pinecone

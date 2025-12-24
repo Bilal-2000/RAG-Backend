@@ -1,14 +1,4 @@
-import os
-import shutil
-import uuid
-from datetime import timedelta
-from typing import Optional, List
-
-from fastapi import FastAPI, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordRequestForm
-from sqlalchemy.orm import Session
 from sqlalchemy import select
-from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import engine, get_db
 from app.services import models
@@ -18,19 +8,13 @@ from app.utils.auth import get_password_hash, verify_password, ACCESS_TOKEN_EXPI
     SECRET_KEY, ALGORITHM, get_user_by_email, authenticate_user
 from fastapi import FastAPI, File, UploadFile, HTTPException, Depends, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from fastapi.responses import FileResponse
-from sqlalchemy import create_engine, Column, Integer, String, DateTime, Text, Boolean, ForeignKey
-from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session, relationship
 from datetime import datetime, timedelta
 from typing import List, Optional
 import os
 import shutil
 import uuid
-from pydantic import BaseModel, EmailStr
 
-import hashlib
-from passlib.context import CryptContext
 from jose import JWTError, jwt
 
 from utils.embedder import embed_pdfs, delete_docs_by_metadata
@@ -166,8 +150,6 @@ async def upload_pdf(
         original_filename=file.filename,
         file_path=file_path,
         file_size=file_size,
-        # extracted_text=extracted_text,
-        # page_count=page_count,
         description=description,
         owner_id=current_user.id
     )

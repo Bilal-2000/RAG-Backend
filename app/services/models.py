@@ -3,7 +3,6 @@ from datetime import datetime
 from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey
 from sqlalchemy.orm import declarative_base, relationship
 from sqlalchemy.sql import func
-from sqlalchemy.sql.sqltypes import Text
 
 # from app.db import Base
 
@@ -33,8 +32,6 @@ class PDFDocument(Base):
     file_path = Column(String, unique=True)
     file_size = Column(Integer)
     upload_date = Column(DateTime, default=datetime.utcnow)
-    # extracted_text = Column(Text, nullable=True)
-    # page_count = Column(Integer, nullable=True)
     description = Column(String, nullable=True)
     owner_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
