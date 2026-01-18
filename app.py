@@ -70,12 +70,16 @@ async def on_message(message: cl.Message):
     )
 
     prompt_template = """You are an assistant for question-answering tasks.
-Use the following documents to answer the question.
-If you don't know the answer, just say that you don't know.
-Use three sentences maximum and keep the answer concise:
-Question: {question}
-Context: {context}
-Answer:"""
+    Use the provided context documents to answer the user's question accurately.
+
+    Keep your response clear, professional, and concise. 
+    Your answer should not exceed five sentences.
+
+    If the answer cannot be found in the provided context, respond professionally by stating that the information is not available in your current knowledge base.
+
+    Question: {question}
+    Context: {context}
+    Answer:"""
 
     from langchain.prompts import PromptTemplate
     from langchain.chains import RetrievalQA
